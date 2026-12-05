@@ -1,6 +1,6 @@
 # buildwithrare
 
-Landing page for [`buildwithrare.com`](https://buildwithrare.com): a living WebGL2 thermal-aura hero and Soma wordmark (`/`), plus a local-only After Effects-style `/tuner` stripped from production builds.
+Landing page for [`buildwithrare.com`](https://buildwithrare.com): a living WebGL2 thermal-aura hero with an additive glow wordmark and light sweep (`/`), plus a local-only After Effects-style `/tuner` stripped from production builds.
 
 Split out of [`rarepaymenthub`](https://github.com/dhiodhaha/rarepaymenthub), which now holds only the payment hub (API, admin console, MCP, `rare-pay` skill).
 
