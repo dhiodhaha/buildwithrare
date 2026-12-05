@@ -1,5 +1,5 @@
 {
-  "name": "@rare/web",
+  "name": "buildwithrare",
   "private": true,
   "type": "module",
   "scripts": {
