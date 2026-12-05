@@ -118,7 +118,7 @@ export const BAKED_PRESET: RareTunerConfig = {
   depthRelief: 0.34,
   chromaticSpread: 0.8,
   vignette: 0.27,
-  filmGrain: 0.106,
+  filmGrain: 0,
 
   warpStrength: 0.44,
   flowComplexity: 0.5,

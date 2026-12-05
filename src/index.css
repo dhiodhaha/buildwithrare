@@ -21,6 +21,114 @@
   }
 }
 
+/* ---------- Hero glow wordmark ----------
+   Tuned in the hero tuner artifact (router.com recipe on the thermal aura).
+   The hero <section> is the size container, so 1cqw = 1% of the hero width
+   and the motion values below are 1440-wide design units converted to cqw. */
+.rare-hero {
+  container-type: size;
+}
+
+.rare-wordmark {
+  /* mobile (< 768px wide): smaller so the first "r" isn't cut off */
+  --wm-size: 72cqw;
+  --wm-x: -1cqw;
+  --wm-y: 16.4cqw;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  line-height: 1;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: var(--wm-size);
+  letter-spacing: -0.16em;
+  opacity: 0.72;
+  mix-blend-mode: plus-lighter;
+}
+
+@container (min-width: 768px) {
+  .rare-wordmark {
+    --wm-size: 75cqw;
+    --wm-x: 0cqw;
+    --wm-y: 17.1cqw;
+  }
+}
+
+/* Bottom-center, pushed down so the lower quarter of the letters is cut off by the hero edge.
+   padding-right cancels the letter-spacing the browser adds after the last letter, so it centers true. */
+.rare-wordmark p {
+  position: absolute;
+  margin: 0;
+  left: calc(50% + var(--wm-x));
+  top: calc(100% + var(--wm-y));
+  transform: translate(-50%, -100%);
+  padding-right: 0.16em;
+  opacity: 0.6;
+}
+
+.rare-wordmark .rare-wordmark-body {
+  color: #f9f8f5;
+  filter: blur(0.86cqw);
+}
+
+.rare-wordmark .rare-wordmark-silver {
+  color: #f9f8f5;
+  filter: blur(1.83cqw);
+  mix-blend-mode: luminosity;
+}
+
+.rare-wordmark .rare-wordmark-edge {
+  color: #f3f0ea;
+  filter: blur(2.95cqw);
+  mix-blend-mode: plus-lighter;
+  text-shadow: 0 0 2.23cqw #ffffff;
+}
+
+/* One soft light sweeps left -> right in ~7.8s, then rests ~6.2s (14s loop). */
+.rare-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 9;
+  width: 46.875cqw;
+  height: 46.875cqw;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(54.667% 54.667% at 45.333% 50%, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  filter: blur(3.75cqw);
+  opacity: 0.57;
+  mix-blend-mode: plus-lighter;
+  will-change: transform;
+  transform: translate3d(-45.139cqw, calc(100cqh - 39.583cqw), 0);
+  animation: rare-light-sweep 14s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+
+@keyframes rare-light-sweep {
+  56%,
+  100% {
+    transform: translate3d(107.5cqw, calc(100cqh - 39.583cqw), 0);
+  }
+}
+
+.rare-edge-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 11;
+  height: 8.42%;
+  pointer-events: none;
+  background: linear-gradient(rgba(0, 0, 0, 0), #000000);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rare-light {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* After Effects–inspired precision hairline sliders */
 input[type="range"].ae-slider {
   -webkit-appearance: none;

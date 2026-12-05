@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from 'lucide-react';
 import type { MutableRefObject } from 'react';
 import { CURATED_PALETTES, type RareTunerConfig } from '../lib/tuner-config';
-import { SomaWordmarkCanvas } from './SomaWordmarkCanvas';
+import { RareGlowWordmark } from './RareGlowWordmark';
 import { ThermalAuraCanvas } from './ThermalAuraCanvas';
 
 export interface RareHeroStageProps {
@@ -28,7 +28,7 @@ export function RareHeroStage({
 
   return (
     <section
-      className={`relative w-full h-full overflow-hidden bg-black select-none ${className}`}
+      className={`rare-hero relative w-full h-full overflow-hidden bg-black select-none ${className}`}
       onPointerMove={(e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         mouseRef.current.x = (e.clientX - rect.left) / Math.max(rect.width, 1);
@@ -59,33 +59,7 @@ export function RareHeroStage({
         </button>
       )}
 
-      {/* White "rare" wordmark — freely scalable up to 320% and pushable below bottom edge (negative %) */}
-      <div
-        className="pointer-events-none absolute inset-x-0 z-10 flex justify-center overflow-visible"
-        style={{
-          bottom: `${config.wordmarkPosY}%`,
-          mixBlendMode: config.wordmarkBlend,
-        }}
-      >
-        <div
-          className="shrink-0 aspect-[1600/460]"
-          style={{
-            width: `${Math.round(58 * config.wordmarkScale)}vw`,
-            minWidth: `${Math.round(280 * config.wordmarkScale)}px`,
-            filter:
-              config.wordmarkDepth > 0.01
-                ? `drop-shadow(0 ${Math.round(12 * config.wordmarkDepth)}px ${Math.round(38 * config.wordmarkDepth)}px rgba(0,0,0,${(0.62 * config.wordmarkDepth).toFixed(2)}))`
-                : undefined,
-          }}
-        >
-          <SomaWordmarkCanvas
-            config={config}
-            timeRef={timeRef}
-            mouseRef={mouseRef}
-            className="w-full h-full block"
-          />
-        </div>
-      </div>
+      <RareGlowWordmark text={config.wordmarkText} />
 
       {/* Minimal Amos-style floating Style switcher pill (bottom-right only — zero slop copy) */}
       {showStylePill && onCyclePalette && (
