@@ -87,29 +87,29 @@
   text-shadow: 0 0 2.23cqw #ffffff;
 }
 
-/* One soft light sweeps left -> right in ~7.8s, then rests ~6.2s (14s loop). */
+/* One big soft light sweeps left -> right in ~9.4s, then rests ~7.6s (17s loop). */
 .rare-light {
   position: absolute;
   left: 0;
   top: 0;
   z-index: 9;
-  width: 46.875cqw;
-  height: 46.875cqw;
+  width: 97.222cqw;
+  height: 97.222cqw;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(54.667% 54.667% at 45.333% 50%, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
-  filter: blur(3.75cqw);
-  opacity: 0.57;
+  filter: blur(11.111cqw);
+  opacity: 1;
   mix-blend-mode: plus-lighter;
   will-change: transform;
-  transform: translate3d(-45.139cqw, calc(100cqh - 39.583cqw), 0);
-  animation: rare-light-sweep 14s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  transform: translate3d(-95.694cqw, calc(100cqh - 69.444cqw), 0);
+  animation: rare-light-sweep 17s cubic-bezier(0.42, 0, 0.58, 1) infinite;
 }
 
 @keyframes rare-light-sweep {
-  56%,
+  55%,
   100% {
-    transform: translate3d(107.5cqw, calc(100cqh - 39.583cqw), 0);
+    transform: translate3d(107.5cqw, calc(100cqh - 69.444cqw), 0);
   }
 }
 
